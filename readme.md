@@ -1,20 +1,20 @@
-# 🧠 Next Word Predictor using LSTM
+# 🧠 Next Word Prediction using LSTM
 
-A deep learning-based **Next Word Prediction** application built using **TensorFlow/Keras LSTM**. The model learns language patterns from a dataset of motivational quotes and predicts the most probable next word based on the given input sequence.
+A Deep Learning project that predicts the **next word** in a sentence using an **LSTM (Long Short-Term Memory)** neural network. The model is trained on a corpus of motivational quotes and learns sequential language patterns to generate the most probable next word.
 
 ---
 
 ## 🚀 Features
 
-- Text preprocessing (lowercase & punctuation removal)
+- Text preprocessing (lowercasing & punctuation removal)
 - Tokenization using Keras Tokenizer
-- Vocabulary creation
-- Sequence generation for language modeling
-- Padding of variable-length sequences
+- Vocabulary generation
+- Sequence creation for language modeling
+- Pre-padding of variable-length sequences
 - One-hot encoding of target words
-- Embedding + LSTM based neural network
-- Next-word prediction
-- Interactive Streamlit web application
+- LSTM-based neural network
+- Predicts the next word from a given input sequence
+- Saved trained model for inference
 
 ---
 
@@ -24,7 +24,6 @@ A deep learning-based **Next Word Prediction** application built using **TensorF
 - TensorFlow / Keras
 - NumPy
 - Pandas
-- Streamlit
 - Pickle
 
 ---
@@ -32,10 +31,9 @@ A deep learning-based **Next Word Prediction** application built using **TensorF
 ## 📂 Project Structure
 
 ```
-Next_token_predictor/
-│── streamlit.py
-│── Next_Word_Predictor.ipynb
-│── lstm_model.keras
+lstm_next_word/
+│── LSTM.ipynb
+│── lstm_model.h5
 │── tokenizer.pkl
 │── max_len.pkl
 │── requirements.txt
@@ -50,24 +48,23 @@ Next_token_predictor/
 Dataset
    │
    ▼
-Text Preprocessing
+Text Cleaning
 (Lowercase + Remove Punctuation)
    │
    ▼
-Tokenizer
-(Build Vocabulary)
+Tokenization
    │
    ▼
-Text to Integer Sequences
+Vocabulary Creation
    │
    ▼
-Generate Input-Output Pairs
+Generate Input-Output Sequences
    │
    ▼
-Padding
+Sequence Padding
    │
    ▼
-One-Hot Encoding
+One-Hot Encode Target
    │
    ▼
 Embedding Layer
@@ -88,7 +85,7 @@ Next Word Prediction
 
 ```
 Embedding Layer
-(Input Dim = 10000, Output Dim = 50)
+(Input Dimension = Vocabulary Size)
 
         │
 
@@ -96,11 +93,11 @@ LSTM (128 Units)
 
         │
 
-Dense Layer (10000 Units)
+Dense Layer
 
         │
 
-Softmax
+Softmax Output
 ```
 
 ---
@@ -111,33 +108,41 @@ Softmax
 - Removed punctuation
 - Created vocabulary using Keras Tokenizer
 - Converted text into integer sequences
-- Generated input-output pairs
-- Applied pre-padding for equal-length sequences
+- Generated input-output training pairs
+- Applied pre-padding
 - One-hot encoded target labels
 
 ---
 
-## 💻 Installation
+## ▶️ Installation
 
 ```bash
-git clone https://github.com/your-username/Next-Word-Predictor.git
+git clone https://github.com/shivamparihari-46/lstm_next_word.git
 
-cd Next-Word-Predictor
+cd lstm_next_word
 
 pip install -r requirements.txt
 ```
 
 ---
 
-## ▶️ Run the Application
+## 🚀 Run the Notebook
 
-```bash
-streamlit run streamlit.py
+Open the notebook and execute all cells:
+
 ```
+LSTM.ipynb
+```
+
+The notebook will:
+- Preprocess the text
+- Train the LSTM model
+- Save the trained model
+- Predict the next word for a given input
 
 ---
 
-## 🎯 Example
+## 💡 Example
 
 **Input**
 
@@ -151,15 +156,17 @@ the world
 as
 ```
 
+*(Prediction depends on the trained model and dataset.)*
+
 ---
 
 ## 📌 Future Improvements
 
 - Bidirectional LSTM
-- GRU implementation
+- GRU-based language model
 - Beam Search decoding
-- Transformer/GPT-based text generation
-- Larger training corpus
+- Transformer-based next-word prediction
+- Training on a larger text corpus
 
 ---
 
@@ -172,4 +179,4 @@ Veer Surendra Sai University of Technology (VSSUT)
 
 ---
 
-⭐ If you like this project, don't forget to star the repository!
+⭐ If you found this project useful, consider giving it a star!
